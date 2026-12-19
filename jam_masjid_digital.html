@@ -1402,6 +1402,14 @@
               <textarea id="inRunningText" rows="4"></textarea>
             </div>
             <div class="field form-full">
+              <label for="inTickerSpeed">Kecepatan Running Text: <span id="lblTickerSpeed" style="color:var(--gold-bright);">Sedang (34 dtk)</span></label>
+              <input type="range" id="inTickerSpeed" min="10" max="60" step="1" value="34" style="width:100%;accent-color:#d4af37;cursor:pointer;" />
+              <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-muted);margin-top:2px;">
+                <span>Cepat (10 dtk)</span>
+                <span>Lambat (60 dtk)</span>
+              </div>
+            </div>
+            <div class="field form-full">
               <label class="check-row">
                 <input type="checkbox" id="inSoundEnabled" />
                 <span>Bunyikan beep lembut saat masuk waktu Adzan / Sholat</span>
@@ -1688,6 +1696,7 @@
           mosqueName: "Masjid Agung Al-Ikhlas",
           mosqueAddr: "Jl. Merdeka No. 10, Jakarta Pusat • Indonesia",
           runningText: "Luruskan dan rapatkan shaf karena kesempurnaan sholat berjamaah terletak pada rapatnya shaf\nMatikan atau alihkan ponsel ke mode diam saat berada di dalam masjid\nKajian rutin setiap Ahad ba'da Subuh di ruang utama masjid",
+          tickerSpeed: 34,
           cityId: "jakarta",
           lat: -6.1754,
           lng: 106.8272,
@@ -1782,6 +1791,7 @@
             mosqueName: parsed.mosqueName || def.mosqueName,
             mosqueAddr: parsed.mosqueAddr || def.mosqueAddr,
             runningText: parsed.runningText || def.runningText,
+            tickerSpeed: typeof parsed.tickerSpeed === "number" ? parsed.tickerSpeed : def.tickerSpeed,
             cityId: parsed.cityId || def.cityId,
             lat: typeof parsed.lat === "number" ? parsed.lat : def.lat,
             lng: typeof parsed.lng === "number" ? parsed.lng : def.lng,
@@ -1968,7 +1978,9 @@
           .map(function (s) { return s.trim(); })
           .filter(Boolean)
           .join("   •   ");
-        $("uiRunningText").textContent = joinedText || "Selamat datang di masjid kami.";
+        var tickerEl = $("uiRunningText");
+        tickerEl.textContent = joinedText || "Selamat datang di masjid kami.";
+        tickerEl.style.animationDuration = (settings.tickerSpeed || 34) + "s";
         $("camBadgeText").textContent = settings.camera.label || "LIVE KAJIAN";
 
         var now = new Date();
@@ -2070,6 +2082,10 @@
         }
 
         if (typeof data.tickerSpeed === "number" && data.tickerSpeed >= 10 && data.tickerSpeed <= 60) {
+          if (data.tickerSpeed !== settings.tickerSpeed) {
+            settings.tickerSpeed = data.tickerSpeed;
+            changed = true;
+          }
           var trk = $("uiRunningText");
           if (trk) trk.style.animationDuration = data.tickerSpeed + "s";
         }
@@ -2430,6 +2446,15 @@
         }
       }
 
+      function updateCamSourceVisibility() {
+        var sel = $("inCamSourceType");
+        var isIp = sel && sel.value === "ipcam";
+        var wDev = $("wrapCamDevice");
+        var wIp = $("wrapCamIpUrl");
+        if (wDev) wDev.style.display = isIp ? "none" : "block";
+        if (wIp) wIp.style.display = isIp ? "block" : "none";
+      }
+
       function enumerateVideoDevices() {
         try {
           if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
@@ -2616,10 +2641,11 @@
         });
       })();
 
-      function updateCamSourceVisibility() {
-        var isIp = $("inCamSourceType").value === "ipcam";
-        $("wrapCamDevice").style.display = isIp ? "none" : "block";
-        $("wrapCamIpUrl").style.display = isIp ? "block" : "none";
+      function updateTickerSpeedLabel(sec) {
+        var v = Math.max(10, Math.min(60, parseInt(sec, 10) || 34));
+        var label = v <= 20 ? "Cepat" : (v >= 45 ? "Lambat" : "Sedang");
+        var el = $("lblTickerSpeed");
+        if (el) el.textContent = label + " (" + v + " dtk)";
       }
 
       function populateSettingsForm() {
@@ -2642,6 +2668,8 @@
         $("inMosqueName").value = settings.mosqueName;
         $("inMosqueAddr").value = settings.mosqueAddr;
         $("inRunningText").value = settings.runningText;
+        $("inTickerSpeed").value = settings.tickerSpeed || 34;
+        updateTickerSpeedLabel(settings.tickerSpeed || 34);
         $("inSoundEnabled").checked = !!settings.soundEnabled;
         $("inCity").value = settings.cityId;
         $("inTz").value = String(settings.tz);
@@ -2715,6 +2743,12 @@
       $("btnModalCamToggle").addEventListener("click", toggleCamera);
       $("btnRefreshDevices").addEventListener("click", enumerateVideoDevices);
       $("inCamSourceType").addEventListener("change", updateCamSourceVisibility);
+      $("inTickerSpeed").addEventListener("input", function () {
+        var v = parseInt(this.value, 10) || 34;
+        updateTickerSpeedLabel(v);
+        var trk = $("uiRunningText");
+        if (trk) trk.style.animationDuration = v + "s";
+      });
       $("btnQuickPreview").addEventListener("click", function () {
         showAdzanOverlay(PRAYER_META[3], false);
       });
@@ -2834,6 +2868,7 @@
         settings.mosqueName = $("inMosqueName").value.trim() || "Masjid Agung Al-Ikhlas";
         settings.mosqueAddr = $("inMosqueAddr").value.trim() || "";
         settings.runningText = $("inRunningText").value;
+        settings.tickerSpeed = Math.max(10, Math.min(60, parseInt($("inTickerSpeed").value, 10) || 34));
         settings.soundEnabled = $("inSoundEnabled").checked;
         settings.cityId = $("inCity").value;
         settings.tz = Number($("inTz").value) || 7;
