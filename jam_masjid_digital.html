@@ -561,9 +561,49 @@
       flex-shrink: 0;
       display: flex;
       align-items: stretch;
-      background: rgba(2, 16, 12, 0.85);
-      border-top: 1px solid var(--gold-soft);
+      background: rgba(2, 16, 12, 0.9);
+      border-top: 2px solid var(--gold-soft);
       overflow: hidden;
+    }
+
+    .ticker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: clamp(10px, 1.8vh, 16px) clamp(16px, 1.8vw, 24px);
+      background: linear-gradient(90deg, #b88c17, #e5be49);
+      color: #041c15;
+      font-size: clamp(0.95rem, min(1.4vw, 2.3vh), 1.35rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .ticker-label svg {
+      width: clamp(18px, 2.8vh, 26px);
+      height: clamp(18px, 2.8vh, 26px);
+    }
+
+    .marquee-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      padding: clamp(6px, 1vh, 10px) 0;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      color: #fef3c7;
+      font-size: clamp(1.25rem, min(2.4vw, 3.8vh), 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      line-height: 1.2;
+      animation: marquee 34s linear infinite;
     }
 
     .ticker-label {
