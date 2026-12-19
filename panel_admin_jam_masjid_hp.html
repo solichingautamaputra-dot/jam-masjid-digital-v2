@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Panel Admin Jam Masjid</title>
+  <style>
+    /* =====================================================================
+       PANEL ADMIN JAM MASJID - MOBILE FIRST (CSS MURNI, 100% OFFLINE)
+       Tema: Hijau Zamrud Gelap & Aksen Emas
+       ===================================================================== */
+    :root {
+      --bg-outer: #02120d;
+      --bg-app: #041c15;
+      --bg-card: #082d22;
+      --bg-card-soft: #0b3a2c;
+      --bg-input: rgba(0, 0, 0, 0.36);
+      --gold: #d4af37;
+      --gold-bright: #f7d972;
+      --gold-soft: rgba(212, 175, 55, 0.28);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #9bc4b5;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Frame Aplikasi Mobile-First (max 480px di desktop, penuh di HP) */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Header Ringkas & Elegan */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(4, 28, 21, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(16, 185, 129, 0.22));
+      border: 1px solid rgba(247, 217, 114, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .status-dot.cloud {
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px var(--gold-bright);
+    }
+
+    /* Navigasi 4 Tab Ramah Sentuhan */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(16, 185, 129, 0.22));
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(247, 217, 114, 0.45);
+    }
+
+    /* Konten Utama (ruang ekstra bawah untuk sticky bar) */
+    .content-area {
+      flex: 1;
+      padding: 14px 16px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Kartu Umum */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title span.left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-title svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Pratinjau Mini TV Real-Time */
+    .tv-preview {
+      border-radius: 13px;
+      border: 2px solid rgba(247, 217, 114, 0.55);
+      background:
+        radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.22), transparent 65%),
+        linear-gradient(160deg, #042118 0%, #02120d 100%);
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .tv-top {
+      padding: 10px 12px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .tv-mosque-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tv-mosque-addr {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tv-clock-wrap {
+      padding: 12px 12px 10px;
+      text-align: center;
+    }
+
+    .tv-clock {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .tv-clock small {
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+      margin-left: 3px;
+    }
+
+    .tv-next {
+      margin-top: 6px;
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      background: rgba(6, 78, 59, 0.6);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .tv-ticker {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.55);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      overflow: hidden;
+    }
+
+    .tv-ticker-badge {
+      background: linear-gradient(90deg, #b88c17, #e5be49);
+      color: #041c15;
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 5px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .tv-marquee-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .tv-marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 0.68rem;
+      color: #fef3c7;
+      font-weight: 500;
+      animation: marquee 22s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field input[type="password"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: var(--bg-input);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .switch-slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .switch-slider {
+      background-color: var(--emerald);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Template Cepat & Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--emerald-soft);
+      color: #a7f3d0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Daftar Running Text */
+    .msg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .msg-item {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-item.inactive {
+      opacity: 0.55;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .msg-text {
+      font-size: 0.82rem;
+      color: #f1f5f9;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--danger-soft);
+      color: #fecaca;
+    }
+
+    /* Kontrol Iqomah Stepper +/- Ramah Jari */
+    .iqomah-card {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .iqomah-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .iqomah-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .iqomah-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .iqomah-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-card-soft);
+      color: var(--gold-bright);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn:active {
+      transform: scale(0.92);
+      background: rgba(212, 175, 55, 0.28);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+
+    /* Tombol Umum */
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c99d24, #f0c954);
+      border-color: #fde68a;
+      color: #041c15;
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(6, 78, 59, 0.38);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #a7f3d0;
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+
+    .hint-box ol {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .hint-box li {
+      margin-bottom: 3px;
+    }
+
+    /* Sticky Bottom Action Bar (Mudah dijangkau ibu jari) */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(4, 28, 21, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--gold-soft);
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .footer-meta strong {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gold-bright);
+    }
+
+    .footer-meta span {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-save-main {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.32);
+      flex-shrink: 0;
+    }
+
+    /* Toast Notifikasi */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 90;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #062c20;
+      border: 1px solid var(--gold-bright);
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Layar Kunci PIN Admin */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.22), transparent 60%),
+        #02120d;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pin-overlay.show {
+      display: flex;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-bright);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .pin-card h2 {
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .pin-card p {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .pin-error {
+      font-size: 0.74rem;
+      color: #fecaca;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- HEADER RINGKAS -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2c.3 0 .58.12.78.34C14.87 4.55 16 6.53 16 8.6c0 .7-.12 1.38-.35 2.02A6.9 6.9 0 0119 16.5V21a1 1 0 01-1 1h-4v-4a2 2 0 10-4 0v4H6a1 1 0 01-1-1v-4.5c0-2.48 1.34-4.7 3.35-5.88A5.9 5.9 0 018 8.6c0-2.07 1.13-4.05 3.22-6.26A1.08 1.08 0 0112 2z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title" id="hdrMosqueName">Masjid Agung Al-Ikhlas</div>
+            <div class="brand-sub">Panel Kontrol 5 TV Android Stick</div>
+          </div>
+        </div>
+        <div class="status-pill" id="syncPill">
+          <span class="status-dot" id="syncDot"></span>
+          <span id="syncText">Mode Lokal</span>
+        </div>
+      </div>
+
+      <!-- 4 TAB NAVIGASI -->
+      <nav class="tab-bar" id="tabBar">
+        <button class="tab-btn active" data-tab="tab-identitas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+          <span>Identitas</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-teks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" />
+          </svg>
+          <span>Running Text</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-iqomah">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" stroke-linecap="round" />
+          </svg>
+          <span>Iqomah</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-sync">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12a8 8 0 0113.66-5.66L20 8M20 4v4h-4M20 12a8 8 0 01-13.66 5.66L4 16M4 20v-4h4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Sinkron TV</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="content-area">
+
+      <!-- TAB 1: BERANDA / IDENTITAS -->
+      <section class="tab-panel active" id="tab-identitas">
+        <!-- Pratinjau Mini TV Real-Time -->
+        <div class="card">
+          <div class="card-title">
+            <span class="left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" />
+              </svg>
+              Pratinjau Mini TV (Live)
+            </span>
+            <span style="font-size:0.65rem;color:#9bc4b5;font-weight:600;">16:9</span>
+          </div>
+          <div class="tv-preview">
+            <div class="tv-top">
+              <div style="min-width:0;">
+                <div class="tv-mosque-name" id="pvMosqueName">Masjid Agung Al-Ikhlas</div>
+                <div class="tv-mosque-addr" id="pvMosqueAddr">Jl. Merdeka No. 10, Jakarta Pusat</div>
+              </div>
+              <div style="font-size:0.62rem;color:#f7d972;font-weight:700;flex-shrink:0;" id="pvTz">WIB</div>
+            </div>
+            <div class="tv-clock-wrap">
+              <div class="tv-clock" id="pvClock">00:00<small>00</small></div>
+              <div class="tv-next">Berikutnya: Maghrib 18:02 • Iqomah <span id="pvIqoSample">5</span> mnt</div>
+            </div>
+            <div class="tv-ticker">
+              <div class="tv-ticker-badge">Info</div>
+              <div class="tv-marquee-wrap">
+                <div class="tv-marquee-track" id="pvTicker">Luruskan dan rapatkan shaf...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Identitas Masjid -->
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Identitas Masjid</span>
+          </div>
+          <div class="field">
+            <label for="inMosqueName">Nama Masjid</label>
+            <input type="text" id="inMosqueName" placeholder="Contoh: Masjid Jami' Al-Falah" />
+          </div>
+          <div class="field">
+            <label for="inMosqueAddr">Subjudul / Alamat Singkat</label>
+            <input type="text" id="inMosqueAddr" placeholder="Jl. Contoh No. 12, Jakarta" />
+          </div>
+          <div class="field">
+            <label for="inTheme">Tema / Template Tampilan TV (Data Tetap Aman)</label>
+            <select id="inTheme">
+              <option value="emerald">Zamrud Emas (Default)</option>
+              <option value="navy">Malam Biru Emas</option>
+              <option value="minimal">Putih Bersih Minimalis</option>
+              <option value="wood">Kayu Klasik Hangat</option>
+              <option value="teal">Teal Maroko Modern</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Form Lokasi & Hijriah -->
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Koordinat Lokasi & Hijriah</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inLat">Latitude (Lintang)</label>
+              <input type="number" step="0.0001" id="inLat" />
+            </div>
+            <div class="field">
+              <label for="inLng">Longitude (Bujur)</label>
+              <input type="number" step="0.0001" id="inLng" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inTz">Zona Waktu</label>
+              <select id="inTz">
+                <option value="7">WIB (UTC+7)</option>
+                <option value="8">WITA (UTC+8)</option>
+                <option value="9">WIT (UTC+9)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inHijriOffset">Koreksi Hijriah</label>
+              <select id="inHijriOffset">
+                <option value="-2">-2 Hari</option>
+                <option value="-1">-1 Hari</option>
+                <option value="0">0 (Standar)</option>
+                <option value="1">+1 Hari</option>
+                <option value="2">+2 Hari</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TEKS BERJALAN (RUNNING TEXT) -->
+      <section class="tab-panel" id="tab-teks">
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Tambah Pesan Baru</span>
+          </div>
+          <div class="field">
+            <textarea id="inNewMsg" rows="2" placeholder="Ketik pengumuman atau himbauan masjid..."></textarea>
+          </div>
+          <button type="button" class="btn btn-gold btn-full" id="btnAddMsg">
+            + Tambah ke Daftar Teks Berjalan
+          </button>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:0.7rem;color:#9bc4b5;font-weight:700;margin-bottom:6px;">Template Cepat:</div>
+            <div class="chip-wrap" id="templateChips">
+              <button type="button" class="chip-btn" data-tpl="Luruskan dan rapatkan shaf karena kesempurnaan sholat berjamaah terletak pada rapatnya shaf.">Rapatkan Shaf</button>
+              <button type="button" class="chip-btn" data-tpl="Harap nonaktifkan atau alihkan ponsel ke mode diam selama berada di dalam masjid.">Heningkan HP</button>
+              <button type="button" class="chip-btn" data-tpl="Jadwal Kajian Rutin setiap Ahad ba'da Subuh di ruang utama masjid. Terbuka untuk umum.">Kajian Rutin</button>
+              <button type="button" class="chip-btn" data-tpl="Jagalah kebersihan masjid dan barang bawaan Anda.">Kebersihan</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Kecepatan Gerak Teks</span>
+            <span id="lblSpeed" style="font-size:0.76rem;color:#fff;">Sedang (22 dtk)</span>
+          </div>
+          <input type="range" id="inTickerSpeed" min="10" max="45" step="1" value="22" />
+          <div style="display:flex;justify-content:space-between;font-size:0.66rem;color:#9bc4b5;margin-top:3px;">
+            <span>Cepat</span>
+            <span>Lambat</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Daftar Pesan (<span id="msgCount">0</span>)</span>
+          </div>
+          <div class="msg-list" id="msgList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: IQOMAH & WAKTU -->
+      <section class="tab-panel" id="tab-iqomah">
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Durasi Iqomah per Waktu Sholat</span>
+          </div>
+          <div id="iqomahContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Durasi Layar Adzan & Ihtiyati</span>
+          </div>
+          <div class="iqomah-card">
+            <div class="iqomah-head">
+              <span class="iqomah-name">Layar Adzan</span>
+              <span class="iqomah-val" id="valAdzanDur">60 detik</span>
+            </div>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" data-step="adzan" data-delta="-10">−</button>
+              <input type="range" id="rngAdzanDur" min="20" max="180" step="10" value="60" />
+              <button type="button" class="step-btn" data-step="adzan" data-delta="10">+</button>
+            </div>
+          </div>
+
+          <div class="iqomah-card">
+            <div class="iqomah-head">
+              <span class="iqomah-name">Koreksi Ihtiyati Global</span>
+              <span class="iqomah-val" id="valIhtiyati">+2 menit</span>
+            </div>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" data-step="ihtiyati" data-delta="-1">−</button>
+              <input type="range" id="rngIhtiyati" min="-5" max="10" step="1" value="2" />
+              <button type="button" class="step-btn" data-step="ihtiyati" data-delta="1">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SINKRONISASI (TV & FIREBASE) -->
+      <section class="tab-panel" id="tab-sync">
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Kamera Langsung / IP Webcam (5 TV)</span>
+            <label class="switch" title="Aktifkan / Matikan Kamera di Semua TV">
+              <input type="checkbox" id="inCamEnabled" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inCamSourceType">Sumber Video</label>
+              <select id="inCamSourceType">
+                <option value="ipcam">IP Webcam HP (URL)</option>
+                <option value="device">Webcam / Capture Card</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inCamMode">Mode Tampilan</label>
+              <select id="inCamMode">
+                <option value="pip">PiP (Pojok Layar)</option>
+                <option value="fullscreen">Layar Penuh</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="wrapAdminCamIp">
+            <label for="inCamIpUrl">URL Stream IP Webcam (MJPEG)</label>
+            <input type="text" id="inCamIpUrl" placeholder="http://192.168.43.1:8080/video" />
+          </div>
+          <div class="field">
+            <label for="inCamLabel">Label Kamera</label>
+            <input type="text" id="inCamLabel" placeholder="LIVE KAJIAN" />
+          </div>
+          <p style="font-size:0.7rem;color:#9bc4b5;margin-top:4px;">
+            Ubah alamat IP sekali di sini lalu tekan <strong>Kirim ke Cloud</strong>; seluruh TV Stick otomatis menerapkan URL &amp; status kamera.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Koneksi Firebase Firestore (Cloud)</span>
+          </div>
+          <div class="field">
+            <label for="inFbApiKey">Firebase API Key</label>
+            <input type="password" id="inFbApiKey" placeholder="AIzaSy..." />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inFbProject">Project ID</label>
+              <input type="text" id="inFbProject" placeholder="masjid-digital-123" />
+            </div>
+            <div class="field">
+              <label for="inFbDocId">ID Dokumen / Masjid</label>
+              <input type="text" id="inFbDocId" placeholder="masjid-utama" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold btn-full" id="btnPushFirebase" style="margin-top:4px;">
+            Kirim ke Cloud (Firebase) untuk 5 TV
+          </button>
+          <div class="hint-box" style="margin-top:12px;">
+            <strong>Panduan Singkat 3 Langkah:</strong>
+            <ol>
+              <li>Buat proyek gratis di Firebase Console & aktifkan <em>Firestore Database</em>.</li>
+              <li>Masukkan <strong>API Key</strong>, <strong>Project ID</strong>, dan <strong>ID Masjid</strong> di atas.</li>
+              <li>Saat hotspot HP dinyalakan di masjid, tekan <strong>Kirim ke Cloud</strong>; kelima TV Stick otomatis menerima pembaruan.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Mode Siap Jual (QR Link & PIN Admin)</span>
+          </div>
+          <div class="field">
+            <label for="inAdminPin">PIN Keamanan Admin (kosongkan jika tanpa PIN)</label>
+            <input type="password" id="inAdminPin" inputmode="numeric" maxlength="6" placeholder="Contoh: 1234" />
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="btn btn-emerald" id="btnCopyBuyerLink" style="flex:1;">Salin Link Unik Pembeli</button>
+            <button type="button" class="btn" id="btnLockNow" style="flex:1;">Kunci Layar</button>
+          </div>
+          <p style="font-size:0.68rem;color:#9bc4b5;margin-top:8px;">
+            Link unik memakai parameter <code>?id=ID_MASJID</code> agar bisa dijadikan <strong>QR Code</strong> pada kartu panduan setiap pembeli.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span class="left">Cadangan Offline (config-masjid.json)</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-emerald" id="btnDownloadJson" style="flex:1;">Unduh JSON</button>
+            <button type="button" class="btn" id="btnCopyJson" style="flex:1;">Salin Kode</button>
+            <button type="button" class="btn" id="btnTriggerImport" style="flex:1;">Impor JSON</button>
+          </div>
+          <input type="file" id="inImportFile" accept=".json,application/json" style="display:none;" />
+          <p style="font-size:0.7rem;color:#9bc4b5;margin-top:8px;">
+            Gunakan opsi ini jika tidak memakai internet sama sekali. File dapat disalin ke flashdisk untuk dipasang di TV Stick.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- STICKY BOTTOM BAR UNTUK IBU JARI -->
+    <div class="sticky-footer">
+      <div class="footer-meta">
+        <strong>Status Pengaturan</strong>
+        <span id="lastSavedText">Belum disimpan ulang</span>
+      </div>
+      <button type="button" class="btn btn-gold btn-save-main" id="btnSaveMain">
+        Simpan & Terapkan
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div class="toast" id="toastBox">Tersimpan!</div>
+
+  <!-- LAYAR KUNCI PIN ADMIN -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div class="pin-card">
+      <h2>Masukkan PIN Admin</h2>
+      <p id="pinMosqueLabel">Panel Kontrol Jam Masjid</p>
+      <input type="password" id="inUnlockPin" class="pin-input" inputmode="numeric" maxlength="6" placeholder="••••" />
+      <div class="pin-error" id="pinErrorMsg"></div>
+      <button type="button" class="btn btn-gold btn-full" id="btnUnlockPin">Buka Panel Admin</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "admin_jam_masjid_v1";
+
+      var PRAYER_IQOMAH = [
+        { key: "fajr", label: "Subuh" },
+        { key: "dhuhr", label: "Dzuhur" },
+        { key: "asr", label: "Ashar" },
+        { key: "maghrib", label: "Maghrib" },
+        { key: "isha", label: "Isya" }
+      ];
+
+      function defaultConfig() {
+        return {
+          mosqueName: "Masjid Agung Al-Ikhlas",
+          mosqueAddr: "Jl. Merdeka No. 10, Jakarta Pusat",
+          lat: -6.1754,
+          lng: 106.8272,
+          tz: 7,
+          hijriOffset: 0,
+          tickerSpeed: 22,
+          adzanDuration: 60,
+          ihtiyati: 2,
+          theme: "emerald",
+          iqomah: { fajr: 10, dhuhr: 10, asr: 10, maghrib: 5, isha: 10 },
+          messages: [
+            { id: "m1", text: "Luruskan dan rapatkan shaf karena kesempurnaan sholat berjamaah terletak pada rapatnya shaf.", active: true },
+            { id: "m2", text: "Harap nonaktifkan atau alihkan ponsel ke mode diam selama berada di dalam masjid.", active: true },
+            { id: "m3", text: "Kajian rutin setiap Ahad ba'da Subuh di ruang utama masjid.", active: true }
+          ],
+          firebase: {
+            apiKey: "",
+            projectId: "",
+            docId: "masjid-utama"
+          },
+          camera: {
+            enabled: false,
+            sourceType: "ipcam",
+            ipUrl: "",
+            label: "LIVE KAJIAN",
+            mode: "pip"
+          },
+          adminPin: "",
+          updatedAt: ""
+        };
+      }
+
+      var cfg = loadConfig();
+      var toastTimer = null;
+
+      function applyUrlParams() {
+        try {
+          var params = new URLSearchParams(window.location.search || "");
+          var uId = params.get("id") || params.get("doc");
+          var uKey = params.get("key") || params.get("apiKey");
+          var uProj = params.get("project") || params.get("projectId");
+          var changed = false;
+
+          if (uId && uId.trim()) {
+            cfg.firebase.docId = uId.trim();
+            changed = true;
+          }
+          if (uKey && uKey.trim()) {
+            cfg.firebase.apiKey = uKey.trim();
+            changed = true;
+          }
+          if (uProj && uProj.trim()) {
+            cfg.firebase.projectId = uProj.trim();
+            changed = true;
+          }
+          if (changed) {
+            saveLocal("ID Masjid dimuat otomatis dari link QR");
+          }
+        } catch (e) {
+          // Abaikan jika browser tidak mendukung URLSearchParams
+        }
+      }
+
+      function checkPinLock() {
+        var pin = String(cfg.adminPin || "").trim();
+        if (!pin) {
+          $("pinOverlay").classList.remove("show");
+          return;
+        }
+        $("pinMosqueLabel").textContent = cfg.mosqueName + " • ID: " + (cfg.firebase.docId || "masjid-utama");
+        $("inUnlockPin").value = "";
+        $("pinErrorMsg").textContent = "";
+        $("pinOverlay").classList.add("show");
+      }
+
+      function $(id) { return document.getElementById(id); }
+
+      function loadConfig() {
+        var def = defaultConfig();
+        try {
+          if (!window.localStorage) return def;
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return def;
+          var p = JSON.parse(raw);
+          return {
+            mosqueName: p.mosqueName || def.mosqueName,
+            mosqueAddr: typeof p.mosqueAddr === "string" ? p.mosqueAddr : def.mosqueAddr,
+            lat: typeof p.lat === "number" ? p.lat : def.lat,
+            lng: typeof p.lng === "number" ? p.lng : def.lng,
+            tz: typeof p.tz === "number" ? p.tz : def.tz,
+            hijriOffset: typeof p.hijriOffset === "number" ? p.hijriOffset : def.hijriOffset,
+            tickerSpeed: typeof p.tickerSpeed === "number" ? p.tickerSpeed : def.tickerSpeed,
+            adzanDuration: typeof p.adzanDuration === "number" ? p.adzanDuration : def.adzanDuration,
+            ihtiyati: typeof p.ihtiyati === "number" ? p.ihtiyati : def.ihtiyati,
+            theme: typeof p.theme === "string" ? p.theme : def.theme,
+            iqomah: Object.assign({}, def.iqomah, p.iqomah || {}),
+            messages: Array.isArray(p.messages) && p.messages.length ? p.messages : def.messages,
+            firebase: Object.assign({}, def.firebase, p.firebase || {}),
+            camera: Object.assign({}, def.camera, p.camera || {}),
+            adminPin: typeof p.adminPin === "string" ? p.adminPin : "",
+            updatedAt: p.updatedAt || ""
+          };
+        } catch (e) {
+          return def;
+        }
+      }
+
+      function saveLocal(msg) {
+        var now = new Date();
+        cfg.updatedAt = now.toISOString();
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+          }
+        } catch (e) {
+          // Aman jika sandbox memblokir localStorage
+        }
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mm = String(now.getMinutes()).padStart(2, "0");
+        $("lastSavedText").textContent = "Terakhir disimpan " + hh + ":" + mm;
+        updateSyncBadge();
+        showToast(msg || "Tersimpan! Siap disinkronkan ke 5 TV");
+      }
+
+      function showToast(text) {
+        var el = $("toastBox");
+        el.textContent = text;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2600);
+      }
+
+      function updateSyncBadge() {
+        var dot = $("syncDot");
+        var txt = $("syncText");
+        if (cfg.firebase.apiKey && cfg.firebase.projectId && cfg.firebase.docId) {
+          dot.classList.add("cloud");
+          txt.textContent = "Firebase Siap";
+        } else {
+          dot.classList.remove("cloud");
+          txt.textContent = "Mode Lokal";
+        }
+      }
+
+      function getTzLabel(tz) {
+        if (Number(tz) === 8) return "WITA";
+        if (Number(tz) === 9) return "WIT";
+        return "WIB";
+      }
+
+      /* Render Pratinjau Mini TV secara Real-Time */
+      function updatePreview() {
+        $("hdrMosqueName").textContent = cfg.mosqueName || "Masjid";
+        $("pvMosqueName").textContent = cfg.mosqueName || "Masjid";
+        $("pvMosqueAddr").textContent = cfg.mosqueAddr || "";
+        $("pvTz").textContent = getTzLabel(cfg.tz);
+        $("pvIqoSample").textContent = cfg.iqomah.maghrib || 5;
+
+        var activeTexts = cfg.messages
+          .filter(function (m) { return m.active && m.text.trim(); })
+          .map(function (m) { return m.text.trim(); });
+        var tickerEl = $("pvTicker");
+        tickerEl.textContent = activeTexts.length
+          ? activeTexts.join("   •   ")
+          : "Tidak ada teks berjalan aktif.";
+        tickerEl.style.animationDuration = (cfg.tickerSpeed || 22) + "s";
+      }
+
+      function updateMiniClock() {
+        var now = new Date();
+        var h = String(now.getHours()).padStart(2, "0");
+        var m = String(now.getMinutes()).padStart(2, "0");
+        var s = String(now.getSeconds()).padStart(2, "0");
+        $("pvClock").innerHTML = h + ":" + m + "<small>" + s + "</small>";
+      }
+
+      /* Render Daftar Running Text */
+      function renderMessages() {
+        var box = $("msgList");
+        $("msgCount").textContent = cfg.messages.length;
+        if (!cfg.messages.length) {
+          box.innerHTML = '<div style="text-align:center;color:#9bc4b5;font-size:0.78rem;padding:12px;">Belum ada pesan. Tambahkan di atas.</div>';
+          return;
+        }
+        box.innerHTML = cfg.messages.map(function (m, idx) {
+          var safeText = m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          return '<div class="msg-item' + (m.active ? '' : ' inactive') + '">' +
+            '<div class="msg-row">' +
+              '<div class="msg-text">' + safeText + '</div>' +
+              '<label class="switch" title="Aktif / Nonaktif">' +
+                '<input type="checkbox" data-toggle-idx="' + idx + '"' + (m.active ? ' checked' : '') + ' />' +
+                '<span class="switch-slider"></span>' +
+              '</label>' +
+            '</div>' +
+            '<div class="msg-actions">' +
+              '<button type="button" class="icon-btn" data-edit-idx="' + idx + '">Edit</button>' +
+              '<button type="button" class="icon-btn danger" data-del-idx="' + idx + '">Hapus</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      /* Render Kontrol Iqomah */
+      function renderIqomah() {
+        var box = $("iqomahContainer");
+        box.innerHTML = PRAYER_IQOMAH.map(function (p) {
+          var val = cfg.iqomah[p.key] || 5;
+          return '<div class="iqomah-card">' +
+            '<div class="iqomah-head">' +
+              '<span class="iqomah-name">' + p.label + '</span>' +
+              '<span class="iqomah-val" id="val_' + p.key + '">' + val + ' menit</span>' +
+            '</div>' +
+            '<div class="stepper-row">' +
+              '<button type="button" class="step-btn" data-step="' + p.key + '" data-delta="-1">−</button>' +
+              '<input type="range" id="rng_' + p.key + '" data-rng="' + p.key + '" min="1" max="30" value="' + val + '" />' +
+              '<button type="button" class="step-btn" data-step="' + p.key + '" data-delta="1">+</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        $("valAdzanDur").textContent = cfg.adzanDuration + " detik";
+        $("rngAdzanDur").value = cfg.adzanDuration;
+        $("valIhtiyati").textContent = (cfg.ihtiyati >= 0 ? "+" : "") + cfg.ihtiyati + " menit";
+        $("rngIhtiyati").value = cfg.ihtiyati;
+      }
+
+      function populateForm() {
+        $("inMosqueName").value = cfg.mosqueName;
+        $("inMosqueAddr").value = cfg.mosqueAddr;
+        $("inTheme").value = cfg.theme || "emerald";
+        $("inLat").value = cfg.lat;
+        $("inLng").value = cfg.lng;
+        $("inTz").value = String(cfg.tz);
+        $("inHijriOffset").value = String(cfg.hijriOffset);
+        $("inTickerSpeed").value = cfg.tickerSpeed;
+        $("lblSpeed").textContent = (cfg.tickerSpeed <= 16 ? "Cepat" : (cfg.tickerSpeed >= 30 ? "Lambat" : "Sedang")) + " (" + cfg.tickerSpeed + " dtk)";
+        $("inFbApiKey").value = cfg.firebase.apiKey || "";
+        $("inFbProject").value = cfg.firebase.projectId || "";
+        $("inFbDocId").value = cfg.firebase.docId || "masjid-utama";
+        $("inAdminPin").value = cfg.adminPin || "";
+        var cam = cfg.camera || {};
+        $("inCamEnabled").checked = !!cam.enabled;
+        $("inCamSourceType").value = cam.sourceType || "ipcam";
+        $("inCamMode").value = cam.mode || "pip";
+        $("inCamIpUrl").value = cam.ipUrl || "";
+        $("inCamLabel").value = cam.label || "LIVE KAJIAN";
+        $("wrapAdminCamIp").style.display = $("inCamSourceType").value === "ipcam" ? "block" : "none";
+        renderMessages();
+        renderIqomah();
+        updateSyncBadge();
+        updatePreview();
+      }
+
+      function readInputsToConfig() {
+        cfg.mosqueName = $("inMosqueName").value.trim() || "Masjid Agung Al-Ikhlas";
+        cfg.mosqueAddr = $("inMosqueAddr").value.trim();
+        cfg.theme = $("inTheme").value || "emerald";
+        var lat = parseFloat($("inLat").value);
+        var lng = parseFloat($("inLng").value);
+        cfg.lat = isNaN(lat) ? -6.1754 : lat;
+        cfg.lng = isNaN(lng) ? 106.8272 : lng;
+        cfg.tz = Number($("inTz").value) || 7;
+        cfg.hijriOffset = parseInt($("inHijriOffset").value, 10) || 0;
+        cfg.tickerSpeed = parseInt($("inTickerSpeed").value, 10) || 22;
+        cfg.firebase = {
+          apiKey: $("inFbApiKey").value.trim(),
+          projectId: $("inFbProject").value.trim(),
+          docId: $("inFbDocId").value.trim() || "masjid-utama"
+        };
+        cfg.camera = {
+          enabled: $("inCamEnabled").checked,
+          sourceType: $("inCamSourceType").value || "ipcam",
+          mode: $("inCamMode").value || "pip",
+          ipUrl: $("inCamIpUrl").value.trim(),
+          label: $("inCamLabel").value.trim() || "LIVE KAJIAN"
+        };
+        cfg.adminPin = $("inAdminPin").value.replace(/\D/g, "").slice(0, 6);
+      }
+
+      $("inCamSourceType").addEventListener("change", function () {
+        $("wrapAdminCamIp").style.display = this.value === "ipcam" ? "block" : "none";
+      });
+
+      /* Navigasi Tab */
+      $("tabBar").addEventListener("click", function (e) {
+        var btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        var target = btn.getAttribute("data-tab");
+        var allBtns = document.querySelectorAll(".tab-btn");
+        var allPanels = document.querySelectorAll(".tab-panel");
+        for (var i = 0; i < allBtns.length; i++) allBtns[i].classList.remove("active");
+        for (var j = 0; j < allPanels.length; j++) allPanels[j].classList.remove("active");
+        btn.classList.add("active");
+        $(target).classList.add("active");
+      });
+
+      /* Live Update Pratinjau saat mengetik */
+      ["inMosqueName", "inMosqueAddr", "inTz"].forEach(function (id) {
+        $(id).addEventListener("input", function () {
+          readInputsToConfig();
+          updatePreview();
+        });
+      });
+
+      $("inTickerSpeed").addEventListener("input", function (e) {
+        var v = parseInt(e.target.value, 10) || 22;
+        cfg.tickerSpeed = v;
+        $("lblSpeed").textContent = (v <= 16 ? "Cepat" : (v >= 30 ? "Lambat" : "Sedang")) + " (" + v + " dtk)";
+        updatePreview();
+      });
+
+      /* Tambah Pesan & Template Cepat */
+      $("btnAddMsg").addEventListener("click", function () {
+        var txt = $("inNewMsg").value.trim();
+        if (!txt) {
+          showToast("Ketik isi pesan terlebih dahulu");
+          return;
+        }
+        cfg.messages.unshift({ id: "m" + Date.now(), text: txt, active: true });
+        $("inNewMsg").value = "";
+        renderMessages();
+        updatePreview();
+        saveLocal("Pesan ditambahkan!");
+      });
+
+      $("templateChips").addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip-btn");
+        if (!btn) return;
+        $("inNewMsg").value = btn.getAttribute("data-tpl");
+        showToast("Template dimasukkan, tekan Tambah");
+      });
+
+      /* Aksi Daftar Pesan (Toggle, Edit, Hapus) */
+      $("msgList").addEventListener("change", function (e) {
+        var idx = e.target.getAttribute("data-toggle-idx");
+        if (idx === null) return;
+        cfg.messages[Number(idx)].active = e.target.checked;
+        renderMessages();
+        updatePreview();
+        saveLocal("Status pesan diperbarui");
+      });
+
+      $("msgList").addEventListener("click", function (e) {
+        var del = e.target.closest("[data-del-idx]");
+        if (del) {
+          cfg.messages.splice(Number(del.getAttribute("data-del-idx")), 1);
+          renderMessages();
+          updatePreview();
+          saveLocal("Pesan dihapus");
+          return;
+        }
+        var edt = e.target.closest("[data-edit-idx]");
+        if (edt) {
+          var i = Number(edt.getAttribute("data-edit-idx"));
+          $("inNewMsg").value = cfg.messages[i].text;
+          cfg.messages.splice(i, 1);
+          renderMessages();
+          updatePreview();
+          $("inNewMsg").focus();
+          showToast("Edit pesan di kotak atas lalu Tambah");
+        }
+      });
+
+      /* Stepper & Slider Iqomah, Adzan, Ihtiyati */
+      document.getElementById("tab-iqomah").addEventListener("click", function (e) {
+        var btn = e.target.closest(".step-btn");
+        if (!btn) return;
+        var key = btn.getAttribute("data-step");
+        var delta = Number(btn.getAttribute("data-delta"));
+        if (key === "adzan") {
+          cfg.adzanDuration = Math.max(20, Math.min(180, cfg.adzanDuration + delta));
+          $("valAdzanDur").textContent = cfg.adzanDuration + " detik";
+          $("rngAdzanDur").value = cfg.adzanDuration;
+        } else if (key === "ihtiyati") {
+          cfg.ihtiyati = Math.max(-5, Math.min(10, cfg.ihtiyati + delta));
+          $("valIhtiyati").textContent = (cfg.ihtiyati >= 0 ? "+" : "") + cfg.ihtiyati + " menit";
+          $("rngIhtiyati").value = cfg.ihtiyati;
+        } else {
+          cfg.iqomah[key] = Math.max(1, Math.min(30, (cfg.iqomah[key] || 5) + delta));
+          $("val_" + key).textContent = cfg.iqomah[key] + " menit";
+          $("rng_" + key).value = cfg.iqomah[key];
+          updatePreview();
+        }
+      });
+
+      document.getElementById("tab-iqomah").addEventListener("input", function (e) {
+        var id = e.target.id;
+        var rKey = e.target.getAttribute("data-rng");
+        if (id === "rngAdzanDur") {
+          cfg.adzanDuration = Number(e.target.value);
+          $("valAdzanDur").textContent = cfg.adzanDuration + " detik";
+        } else if (id === "rngIhtiyati") {
+          cfg.ihtiyati = Number(e.target.value);
+          $("valIhtiyati").textContent = (cfg.ihtiyati >= 0 ? "+" : "") + cfg.ihtiyati + " menit";
+        } else if (rKey) {
+          cfg.iqomah[rKey] = Number(e.target.value);
+          $("val_" + rKey).textContent = cfg.iqomah[rKey] + " menit";
+          updatePreview();
+        }
+      });
+
+      /* Simpan Utama */
+      $("btnSaveMain").addEventListener("click", function () {
+        readInputsToConfig();
+        updatePreview();
+        saveLocal("Tersimpan! Siap disinkronkan ke 5 TV");
+      });
+
+      /* Kirim ke Firebase Firestore REST API */
+      $("btnPushFirebase").addEventListener("click", function () {
+        readInputsToConfig();
+        saveLocal("Menyimpan sebelum kirim...");
+        var apiKey = cfg.firebase.apiKey;
+        var projectId = cfg.firebase.projectId;
+        var docId = cfg.firebase.docId || "masjid-utama";
+
+        if (!apiKey || !projectId) {
+          showToast("Isi API Key & Project ID Firebase dulu");
+          return;
+        }
+
+        var url = "https://firestore.googleapis.com/v1/projects/" +
+                  encodeURIComponent(projectId) +
+                  "/databases/(default)/documents/masjid/" +
+                  encodeURIComponent(docId) +
+                  "?key=" + encodeURIComponent(apiKey);
+
+        var payload = {
+          fields: {
+            configJson: { stringValue: JSON.stringify(cfg) },
+            updatedAt: { stringValue: cfg.updatedAt }
+          }
+        };
+
+        try {
+          fetch(url, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (res.ok) {
+              showToast("Berhasil dikirim ke 5 TV via Firebase!");
+            } else {
+              showToast("Gagal kirim (cek aturan & API Key Firestore)");
+            }
+          }).catch(function () {
+            showToast("Koneksi terputus. Cek hotspot/internet HP.");
+          });
+        } catch (err) {
+          showToast("Jaringan diblokir di mode preview ini.");
+        }
+      });
+
+      /* Cadangan Offline: Unduh, Salin, Impor JSON */
+      $("btnUnlockPin").addEventListener("click", function () {
+        var entered = $("inUnlockPin").value.trim();
+        if (entered === String(cfg.adminPin || "").trim()) {
+          $("pinOverlay").classList.remove("show");
+          $("pinErrorMsg").textContent = "";
+          showToast("Panel Admin dibuka");
+        } else {
+          $("pinErrorMsg").textContent = "PIN salah. Silakan coba lagi.";
+        }
+      });
+
+      $("inUnlockPin").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") $("btnUnlockPin").click();
+      });
+
+      $("btnLockNow").addEventListener("click", function () {
+        readInputsToConfig();
+        if (!cfg.adminPin) {
+          showToast("Isi PIN Admin terlebih dahulu");
+          return;
+        }
+        saveLocal("PIN disimpan & layar dikunci");
+        checkPinLock();
+      });
+
+      $("btnCopyBuyerLink").addEventListener("click", function () {
+        readInputsToConfig();
+        var baseUrl = window.location.href.split("?")[0];
+        var q = new URLSearchParams();
+        q.set("id", cfg.firebase.docId || "masjid-utama");
+        if (cfg.firebase.projectId) q.set("project", cfg.firebase.projectId);
+        var fullUrl = baseUrl + "?" + q.toString();
+
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = fullUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Link unik disalin: ?id=" + (cfg.firebase.docId || "masjid-utama"));
+        } catch (e) {
+          showToast("Gagal menyalin link otomatis");
+        }
+      });
+
+      $("btnDownloadJson").addEventListener("click", function () {
+        readInputsToConfig();
+        try {
+          var blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "config-masjid.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("File config-masjid.json diunduh");
+        } catch (e) {
+          showToast("Tidak dapat mengunduh di preview ini");
+        }
+      });
+
+      $("btnCopyJson").addEventListener("click", function () {
+        readInputsToConfig();
+        var text = JSON.stringify(cfg, null, 2);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast("Kode JSON disalin ke clipboard");
+            }).catch(function () {
+              showToast("Gagal menyalin otomatis");
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Kode JSON disalin ke clipboard");
+          }
+        } catch (e) {
+          showToast("Clipboard tidak tersedia");
+        }
+      });
+
+      $("btnTriggerImport").addEventListener("click", function () {
+        $("inImportFile").click();
+      });
+
+      $("inImportFile").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(ev.target.result);
+            cfg = Object.assign(defaultConfig(), parsed);
+            populateForm();
+            saveLocal("Konfigurasi JSON berhasil diimpor!");
+          } catch (err) {
+            showToast("File JSON tidak valid");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      /* Inisialisasi */
+      applyUrlParams();
+      populateForm();
+      checkPinLock();
+      updateMiniClock();
+      setInterval(updateMiniClock, 1000);
+    })();
+  </script>
+</body>
+</html>
