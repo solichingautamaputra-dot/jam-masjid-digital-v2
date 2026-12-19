@@ -2130,6 +2130,12 @@
         saveSettings();
         applyUI();
 
+        // Perbarui kolom di dalam modal Pengaturan jika sedang terbuka agar saat
+        // menekan "Simpan Pengaturan" tidak menimpa kembali dengan data lama
+        if (changed && $("settingsModal") && $("settingsModal").classList.contains("show")) {
+          populateSettingsForm();
+        }
+
         if (remoteCamEnabled === true) {
           if (!camActive || camRestartNeeded) startCamera();
         } else if (remoteCamEnabled === false) {
@@ -2211,7 +2217,7 @@
         }
       }
 
-      function restartFirebasePolling() {
+      function restartFirebasePolling(manualFirst) {
         if (fbPollTimer) {
           clearInterval(fbPollTimer);
           fbPollTimer = null;
@@ -2222,7 +2228,7 @@
           return;
         }
         var sec = Math.max(5, parseInt(fb.intervalSec, 10) || 10);
-        checkFirebaseNow(false);
+        checkFirebaseNow(!!manualFirst);
         fbPollTimer = setInterval(function () {
           checkFirebaseNow(false);
         }, sec * 1000);
@@ -2769,20 +2775,21 @@
 
       /* Aksi Tab Firebase & Impor JSON */
       $("btnFbConnect").addEventListener("click", function () {
+        var newDocId = $("inFbDocId").value.trim() || "masjid-utama";
+        var docChanged = newDocId !== (settings.firebase.docId || "");
         settings.firebase = {
           enabled: $("inFbEnabled").checked,
           apiKey: $("inFbApiKey").value.trim(),
           projectId: $("inFbProjectId").value.trim(),
           authDomain: $("inFbAuthDomain").value.trim(),
           collection: $("inFbCollection").value.trim() || "masjid",
-          docId: $("inFbDocId").value.trim() || "masjid-utama",
+          docId: newDocId,
           intervalSec: parseInt($("inFbInterval").value, 10) || 10,
-          lastUpdatedAt: settings.firebase.lastUpdatedAt || ""
+          lastUpdatedAt: docChanged ? "" : (settings.firebase.lastUpdatedAt || "")
         };
         saveSettings();
-        restartFirebasePolling();
+        restartFirebasePolling(true);
         if (settings.firebase.enabled) {
-          checkFirebaseNow(true);
           showToast("Pengaturan Firebase disimpan & dihubungkan");
         } else {
           showToast("Sinkronisasi Firebase dinonaktifkan");
@@ -2864,6 +2871,8 @@
         var prevIpUrl = settings.camera.ipUrl;
         var prevDev = settings.camera.deviceId;
         var prevRes = settings.camera.resolution;
+        var newDocId = $("inFbDocId").value.trim() || "masjid-utama";
+        var docChanged = newDocId !== (settings.firebase.docId || "");
 
         settings.mosqueName = $("inMosqueName").value.trim() || "Masjid Agung Al-Ikhlas";
         settings.mosqueAddr = $("inMosqueAddr").value.trim() || "";
@@ -2908,14 +2917,14 @@
           projectId: $("inFbProjectId").value.trim(),
           authDomain: $("inFbAuthDomain").value.trim(),
           collection: $("inFbCollection").value.trim() || "masjid",
-          docId: $("inFbDocId").value.trim() || "masjid-utama",
+          docId: newDocId,
           intervalSec: parseInt($("inFbInterval").value, 10) || 10,
-          lastUpdatedAt: settings.firebase.lastUpdatedAt || ""
+          lastUpdatedAt: docChanged ? "" : (settings.firebase.lastUpdatedAt || "")
         };
 
         saveSettings();
         applyUI();
-        restartFirebasePolling();
+        restartFirebasePolling(docChanged);
         if (camActive && (prevSource !== settings.camera.sourceType || prevIpUrl !== settings.camera.ipUrl || prevDev !== settings.camera.deviceId || prevRes !== settings.camera.resolution)) {
           startCamera();
         }
