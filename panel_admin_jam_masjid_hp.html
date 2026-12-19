@@ -1096,9 +1096,14 @@
               <input type="text" id="inFbDocId" placeholder="masjid-utama" />
             </div>
           </div>
-          <button type="button" class="btn btn-gold btn-full" id="btnPushFirebase" style="margin-top:4px;">
-            Kirim ke Cloud (Firebase) untuk 5 TV
-          </button>
+          <div class="btn-row" style="margin-top:4px;">
+            <button type="button" class="btn btn-emerald" id="btnPullFirebase" style="flex:1;">
+              Tarik Data dari Cloud
+            </button>
+            <button type="button" class="btn btn-gold" id="btnPushFirebase" style="flex:1;">
+              Kirim ke Cloud (5 TV)
+            </button>
+          </div>
           <div class="hint-box" style="margin-top:12px;">
             <strong>Panduan Singkat 3 Langkah:</strong>
             <ol>
@@ -1597,6 +1602,109 @@
         saveLocal("Tersimpan! Siap disinkronkan ke 5 TV");
       });
 
+      /* Tarik Data Terbaru dari Firebase Firestore (agar tidak mulai dari awal di HP lain) */
+      function pullFromFirebase(manualTrigger) {
+        readInputsToConfig();
+        var apiKey = cfg.firebase.apiKey;
+        var projectId = cfg.firebase.projectId;
+        var docId = cfg.firebase.docId || "masjid-utama";
+
+        if (!apiKey || !projectId) {
+          if (manualTrigger) showToast("Isi API Key & Project ID Firebase dulu");
+          return;
+        }
+
+        var url = "https://firestore.googleapis.com/v1/projects/" +
+                  encodeURIComponent(projectId) +
+                  "/databases/(default)/documents/masjid/" +
+                  encodeURIComponent(docId) +
+                  "?key=" + encodeURIComponent(apiKey);
+
+        $("syncText").textContent = "Menarik...";
+
+        try {
+          fetch(url, { method: "GET", cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) {
+                updateSyncBadge();
+                if (manualTrigger) {
+                  showToast(res.status === 404 ? "Belum ada data untuk ID ini di Cloud" : "Gagal tarik data (cek API Key / Rules)");
+                }
+                return null;
+              }
+              return res.json();
+            })
+            .then(function (json) {
+              if (!json || !json.fields) {
+                updateSyncBadge();
+                return;
+              }
+              var rawJson = json.fields.configJson && json.fields.configJson.stringValue;
+              var remoteUpdated = (json.fields.updatedAt && json.fields.updatedAt.stringValue) || "";
+              if (!rawJson) {
+                updateSyncBadge();
+                if (manualTrigger) showToast("Dokumen ditemukan, belum ada pengaturan tersimpan");
+                return;
+              }
+
+              try {
+                var remote = JSON.parse(rawJson);
+                var def = defaultConfig();
+                cfg = {
+                  mosqueName: remote.mosqueName || def.mosqueName,
+                  mosqueAddr: typeof remote.mosqueAddr === "string" ? remote.mosqueAddr : def.mosqueAddr,
+                  lat: typeof remote.lat === "number" ? remote.lat : def.lat,
+                  lng: typeof remote.lng === "number" ? remote.lng : def.lng,
+                  tz: typeof remote.tz === "number" ? remote.tz : def.tz,
+                  hijriOffset: typeof remote.hijriOffset === "number" ? remote.hijriOffset : def.hijriOffset,
+                  tickerSpeed: typeof remote.tickerSpeed === "number" ? remote.tickerSpeed : def.tickerSpeed,
+                  adzanDuration: typeof remote.adzanDuration === "number" ? remote.adzanDuration : def.adzanDuration,
+                  ihtiyati: typeof remote.ihtiyati === "number" ? remote.ihtiyati : def.ihtiyati,
+                  theme: typeof remote.theme === "string" ? remote.theme : def.theme,
+                  iqomah: Object.assign({}, def.iqomah, remote.iqomah || {}),
+                  messages: Array.isArray(remote.messages) && remote.messages.length ? remote.messages : def.messages,
+                  firebase: {
+                    apiKey: apiKey,
+                    projectId: projectId,
+                    docId: docId
+                  },
+                  camera: Object.assign({}, def.camera, remote.camera || {}),
+                  adminPin: typeof remote.adminPin === "string" ? remote.adminPin : "",
+                  updatedAt: remoteUpdated || remote.updatedAt || new Date().toISOString()
+                };
+
+                try {
+                  if (window.localStorage) {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+                  }
+                } catch (e) {}
+
+                populateForm();
+                $("syncText").textContent = "Tersinkron";
+                $("lastSavedText").textContent = "Disinkronkan dari Cloud";
+                showToast("Pengaturan berhasil ditarik dari Cloud!");
+                if (!manualTrigger && cfg.adminPin) {
+                  checkPinLock();
+                }
+              } catch (err) {
+                updateSyncBadge();
+                if (manualTrigger) showToast("Format data di Firebase tidak valid");
+              }
+            })
+            .catch(function () {
+              updateSyncBadge();
+              if (manualTrigger) showToast("Tidak ada koneksi internet untuk tarik data");
+            });
+        } catch (err) {
+          updateSyncBadge();
+          if (manualTrigger) showToast("Jaringan diblokir di mode preview ini.");
+        }
+      }
+
+      $("btnPullFirebase").addEventListener("click", function () {
+        pullFromFirebase(true);
+      });
+
       /* Kirim ke Firebase Firestore REST API */
       $("btnPushFirebase").addEventListener("click", function () {
         readInputsToConfig();
@@ -1755,6 +1863,7 @@
       applyUrlParams();
       populateForm();
       checkPinLock();
+      pullFromFirebase(false);
       updateMiniClock();
       setInterval(updateMiniClock, 1000);
     })();
